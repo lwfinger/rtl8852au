@@ -1228,9 +1228,30 @@ void rtw_core_update_default_setting (struct dvobj_priv *dvobj)
 		PS_CAP_PWRON | PS_CAP_RF_OFF | PS_CAP_CLK_GATED | PS_CAP_PWR_GATED;;
 #endif
 
-#ifdef CONFIG_RTW_LED
-	rtw_phl_led_set_ctrl_mode(GET_PHL_INFO(dvobj), 0, RTW_LED_CTRL_HW_TX_MODE);
-#endif
+	{
+		void *phl = GET_PHL_INFO(dvobj);
+		struct rtw_led_action_args_t led_on = {
+			.led_id = RTW_LED_ID_0,
+			.led_action = RTW_LED_ACTION_LOW,
+		};
+		struct rtw_led_action_args_t led_off = {
+			.led_id = RTW_LED_ID_0,
+			.led_action = RTW_LED_ACTION_HIGH,
+		};
+
+		/* GPIO8 active-low open-drain (matches 8852AU / TP-Link TX20U Plus) */
+		rtw_phl_led_set_ctrl_mode(phl, RTW_LED_ID_0, RTW_LED_CTRL_SW_OD_MODE);
+		rtw_phl_led_set_action(phl, RTW_LED_EVENT_PHL_START,
+				       RTW_LED_STATE_IGNORE, &led_on, 1, 0);
+		rtw_phl_led_set_action(phl, RTW_LED_EVENT_SW_RF_ON,
+				       RTW_LED_STATE_IGNORE, &led_on, 1, 0);
+		rtw_phl_led_set_action(phl, RTW_LED_EVENT_SW_RF_OFF,
+				       RTW_LED_STATE_IGNORE, &led_off, 1, 0);
+		rtw_phl_led_set_action(phl, RTW_LED_EVENT_NO_LINK,
+				       RTW_LED_STATE_IGNORE, &led_on, 1, 0);
+		rtw_phl_led_set_action(phl, RTW_LED_EVENT_LINKED,
+				       RTW_LED_STATE_IGNORE, &led_on, 1, 0);
+	}
 
 }
 
