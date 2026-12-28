@@ -2393,7 +2393,7 @@ static struct rtw_phl_scan_ops scan_ops_rrm_cb = {
 };
 #endif /* CONFIG_RTW_80211K */
 
-#define SCANNING_TIMEOUT_EX	2000
+#define SCANNING_TIMEOUT_EX	10000
 static u32 rtw_scan_timeout_decision(_adapter *padapter)
 {
 	u32 back_op_times= 0;

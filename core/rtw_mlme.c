@@ -1773,6 +1773,8 @@ void rtw_indicate_connect(_adapter *padapter)
 		set_fwstate(pmlmepriv, WIFI_ASOC_STATE);
 
 		rtw_led_control(padapter, LED_CTL_LINK);
+		rtw_phl_led_control(GET_PHL_INFO(adapter_to_dvobj(padapter)),
+				    RTW_LED_EVENT_LINKED);
 
 		rtw_os_indicate_connect(padapter);
 
@@ -1864,6 +1866,8 @@ void rtw_indicate_disconnect(_adapter *padapter, u16 reason, u8 locally_generate
 		_clr_fwstate_(pmlmepriv, WIFI_ASOC_STATE);
 
 		rtw_led_control(padapter, LED_CTL_NO_LINK);
+		rtw_phl_led_control(GET_PHL_INFO(adapter_to_dvobj(padapter)),
+				    RTW_LED_EVENT_NO_LINK);
 
 		rtw_clear_scan_deny(padapter);
 	}
